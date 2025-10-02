@@ -1,0 +1,102 @@
+nav {
+  height: 75px;
+  position: fixed;
+  width: calc(100%);
+  background-color: var(--body-color);
+  top: 0;
+  z-index: 3;
+  box-shadow: var(--box-shadow);
+  padding: 40px 20px;
+  justify-content: space-between;
+}
+nav .search-bar i {
+  color: var(--font-color);
+  opacity: 0.7;
+  font-size: 19px;
+  margin-right: 15px;
+  cursor: pointer;
+}
+nav .menu i {
+  color: var(--font-color);
+  cursor: pointer;
+  font-size: 18px;
+}
+nav .menu > div {
+  padding: 20px 15px;
+  align-items: flex-start !important;
+  width: 290px;
+  position: fixed;
+  align-items: center !important;
+  background: var(--aside-color);
+  height: calc(100svh - 80px);
+  overflow-y: auto;
+  top: 80px;
+  right: 0;
+}
+.closed {
+  right: -290px !important;
+}
+nav .logo {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--main-color);
+  letter-spacing: 1px;
+  cursor: pointer;
+  position: relative;
+}
+
+nav .logo img {
+  height: 50px;
+  object-fit: cover;
+}
+nav .logo .logo-text {
+  height: 40px;
+  width: 130px;
+  object-fit: cover;
+}
+nav .menu .sidebar {
+  background-image: url("./download.svg");
+  background-size: contain;
+  background-position: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+nav .menu .sidebar .information {
+  width: 100%;
+}
+nav .menu .sidebar .info-div .line {
+  display: flex;
+  align-items: center;
+  color: #b9b9b9;
+  margin-bottom: 30px;
+}
+nav .menu .sidebar .info-div .line i {
+  font-size: 25px;
+  color: var(--main-color);
+  margin-right: 10px;
+}
+nav .menu .sidebar .info-div .info {
+  line-height: 1.7;
+  flex: 1;
+  color: var(--font-color);
+  cursor: pointer;
+  width: 100%;
+}
+.socialLinks {
+  margin: 50px 0px;
+  width: 100%;
+}
+
+.socialLinks h1 {
+  font-size: 20px;
+  text-align: right;
+  margin: 10px 0px;
+  color: var(--font-color);
+}
+
+.rights {
+  width: 100%;
+  font-size: 15px;
+  color: var(--main-color);
+}
