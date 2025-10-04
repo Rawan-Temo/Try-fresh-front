@@ -1,9 +1,14 @@
 import React from "react";
-import Navbar from "../../components/navbar/Navbar";
+import { Link, useNavigate } from "react-router";
+import Card from "./Card";
+import CategoryCard from "./CategoryCard";
 const Home = () => {
+  const navigate = useNavigate();
   return (
     <>
-      <Navbar />
+      <div className="container flex">
+        <CategoryCard />
+      </div>
     </>
   );
 };

@@ -1,7 +1,6 @@
 import { useFormik } from "formik";
 import Input from "../../components/inputs/Input";
 import loginSchema from "./../../schemas/loginSchema";
-import Button from "../../components/buttons/Button";
 import { useNavigate } from "react-router";
 import { useMutation } from "@tanstack/react-query";
 import axiosInstance from "../../utils/axios";
@@ -50,14 +49,6 @@ const Login = () => {
         errorText={formik.touched.password && formik.errors.password}
         name="password"
       />
-      <Button
-        type="submit"
-        btnType="save"
-        btnStyleType="outlined"
-        isSending={mutation.isPending}
-      >
-        Login
-      </Button>
     </form>
   );
 };

@@ -1,0 +1,80 @@
+.container {
+  margin-top: 80px;
+  padding: 40px 80px;
+  flex-wrap: wrap;
+  gap: 30px 20px !important;
+}
+.container .card {
+  cursor: pointer;
+}
+.container .card:hover {
+  transform: translateY(-10px);
+}
+.container .card-background {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.container .card-background .item-thumb {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.container .card-background .item-thumb::before {
+  position: absolute;
+  content: "";
+  width: 110%;
+  height: 110%;
+  background: transparent;
+  border: 3px dashed var(--main-color);
+  border-radius: 50%;
+  transform: rotate(0deg);
+  animation: rotateBefore 10s infinite linear;
+}
+.container .card-background .item-thumb img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.container .card-background .item-content {
+  padding: 24px 25px 30px;
+  border-radius: 16px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    var(--body-color) 63.33%
+  );
+  text-align: center;
+}
+.container .card-background .item-content a {
+  text-decoration: none;
+}
+.container .card-background .item-content h3 {
+  color: var(--font-color);
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: capitalize;
+  margin-bottom: 15px;
+}
+.container .card-background .item-content h6 {
+  color: var(--main-color);
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: capitalize;
+}
+
+@keyframes rotateBefore {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

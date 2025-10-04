@@ -1,5 +1,6 @@
 * {
   font-family: "Afacad Flux", sans-serif;
+  
   transition: 0.4s;
   padding: 0;
   margin: 0;
@@ -47,6 +48,21 @@ body.dark {
   --aside-color: #222223;
   --font-color: #ccc;
   --box-shadow: 0 0 16px #171717;
+}
+.btn {
+  padding: 10px;
+  width: fit-content;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  letter-spacing: 1px;
+  text-transform: capitalize;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  background-color: var(--main-color);
+  color: white;
+  border: none;
 }
 .flex {
   display: flex;

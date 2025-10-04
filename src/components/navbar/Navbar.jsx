@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import "./navbar.css";
 import "./ul.css";
-import IconButton from "../buttons/IconButton";
+import { Link, Outlet } from "react-router";
+import MiniCategory from "./MiniCategory";
 const Navbar = () => {
   const [isMenuClosed, setIsMenuClosed] = useState(true);
 
@@ -12,7 +13,9 @@ const Navbar = () => {
     <>
       <nav className="flex header">
         <div className="search-bar">
-          <i className="fa fa-search" aria-hidden="true"></i>
+          <Link to={"/"}>
+            <i className="fa fa-search" aria-hidden="true"></i>
+          </Link>
         </div>
         <div className="logo" onClick={() => (window.location.href = "/")}>
           <img
@@ -26,33 +29,67 @@ const Navbar = () => {
           />
         </div>
         <div className="menu">
-          <i onClick={closeMenu} class="fa-solid fa-bars-staggered"></i>
+          <i onClick={closeMenu} className="fa-solid fa-bars-staggered"></i>
           <div className={`sidebar ${isMenuClosed ? "closed" : ""}`}>
+            <div className="sideLogo">
+              <div
+                className="logo"
+                onClick={() => (window.location.href = "/")}
+              >
+                <img
+                  src={require("./Screenshot_2025-10-02_122721-removebg-preview.png")}
+                  alt=""
+                />
+                <img
+                  src={require("./Screenshot_2025-10-02_122819-removebg-preview.png")}
+                  alt=""
+                  className="logo-text"
+                />
+              </div>
+              <p>
+                This involves interactions between a business and its customers.
+                It's about meeting customers' needs and resolving their
+                problems. Effective customer service is crucial.
+              </p>
+            </div>
+            <div className="mini-categories">
+              <MiniCategory />
+              <MiniCategory />
+              <MiniCategory />
+              <MiniCategory />
+            </div>
             <div className="information">
+              <h1>Contact Info</h1>
               <div className="whatsApp info-div">
-                <div class="line">
-                  <i class="fas fa-phone-volume fa-fw"></i>
-                  <div class="info">
+                <div className="line">
+                  <i className="fas fa-phone-volume fa-fw"></i>
+                  <div className="info">
                     <span>+963936093445</span>
                   </div>
                 </div>
-                <div class="line">
-                  <i class="fas fa-map-marker-alt fa-fw"></i>
-                  <div class="info">شارع الحسكة دوار السياحي</div>
+                <div className="line">
+                  <i className="fas fa-envelope"></i>
+                  <div className="info">
+                    <span>rawatemmo@gmail.com</span>
+                  </div>
                 </div>
-                <div class="line">
-                  <i class="far fa-clock fa-fw"></i>
-                  <div class="info">من الساعة 10:00 إلى 18:00</div>
+                <div className="line">
+                  <i className="fas fa-map-marker-alt fa-fw"></i>
+                  <div className="info">شارع الحسكة دوار السياحي</div>
+                </div>
+                <div className="line">
+                  <i className="far fa-clock fa-fw"></i>
+                  <div className="info">من الساعة 10:00 إلى 18:00</div>
                 </div>
               </div>
             </div>
             <div className="socialLinks">
               <div className="social-icons">
-                <div class="social-menu">
+                <div className="social-menu">
                   <ul className="">
                     <li>
                       <a href="https://github.com/sanketbodke" target="blank">
-                        <i class="fab fa-whatsapp"></i>
+                        <i className="fab fa-whatsapp"></i>
                       </a>
                     </li>
                     <li>
@@ -60,7 +97,7 @@ const Navbar = () => {
                         href="https://www.instagram.com/imsanketbodke/"
                         target="blank"
                       >
-                        <i class="fab fa-instagram"></i>
+                        <i className="fab fa-instagram"></i>
                       </a>
                     </li>
                     <li>
@@ -68,7 +105,7 @@ const Navbar = () => {
                         href="https://www.linkedin.com/in/sanket-bodake-995b5b205/"
                         target="blank"
                       >
-                        <i class="fab fa-facebook-f"></i>
+                        <i className="fab fa-facebook-f"></i>
                       </a>
                     </li>
                   </ul>
@@ -81,6 +118,7 @@ const Navbar = () => {
           </div>
         </div>
       </nav>
+      <Outlet />
     </>
   );
 };
