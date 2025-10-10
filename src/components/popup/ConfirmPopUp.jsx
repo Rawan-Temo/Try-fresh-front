@@ -1,5 +1,5 @@
 import { memo } from "react";
-import Button from "../buttons/Button";
+// import Button from "../buttons/Button";
 import "./popups.css";
 
 /**
@@ -35,17 +35,17 @@ const ConfirmPopUp = ({
       <div className="popup">
         <h1>{heading || "Are you sure you want to do this?"}</h1>
         <div>
-          <Button {...confirmButtonProps} onClick={onConfirm} type="button">
+          {/* <Button {...confirmButtonProps} onClick={onConfirm} type="button">
             {confirmText || "Yes"}
-          </Button>
-          <Button
+          </Button> */}
+          {/* <Button
             {...closeButtonProps}
             onClick={onClose}
             btnType="delete"
             type="button"
           >
             {cancelText || "No"}
-          </Button>
+          </Button> */}
         </div>
       </div>
     </div>

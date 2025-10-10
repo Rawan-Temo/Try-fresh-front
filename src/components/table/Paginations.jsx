@@ -1,6 +1,5 @@
 import { memo, useCallback, useMemo } from "react";
-import { limit } from "../../pages/categories/pages/CategoriesTable";
-import Button from "../buttons/Button";
+// import Button from "../buttons/Button";
 
 const getVisiblePages = (currentPage, totalPages, maxVisibleNeighbors = 2) => {
   const pages = [];
@@ -38,7 +37,7 @@ const Paginations = ({
   setSelectedItems,
 }) => {
   const pages = useMemo(() => {
-    const pagesCount = Math.ceil(dataLength / limit);
+    const pagesCount = Math.ceil(dataLength / 10);
     return getVisiblePages(currentPage, pagesCount);
   }, [dataLength, currentPage]);
   const onPageChange = useCallback(
@@ -59,7 +58,7 @@ const Paginations = ({
   return (
     <footer className="pagination">
       <div className="page-container">
-        {dataLength > 0 && (
+        {/* {dataLength > 0 && (
           <Button
             disabled={currentPage === 1}
             onClick={getPrevPage}
@@ -68,7 +67,7 @@ const Paginations = ({
           >
             <i className="fa-solid fa-chevron-left" />
           </Button>
-        )}
+        )} */}
         {pages?.map((page) =>
           typeof page === "number" ? (
             <button
@@ -82,7 +81,7 @@ const Paginations = ({
             <span key={page}> {page} </span>
           )
         )}
-        {dataLength > 0 && (
+        {/* {dataLength > 0 && (
           <Button
             disabled={pages[pages?.length - 1] === currentPage}
             onClick={getNextPage}
@@ -91,7 +90,7 @@ const Paginations = ({
           >
             <i className="fa-solid fa-chevron-right" />
           </Button>
-        )}
+        )} */}
       </div>
       {dataLength > 0 && (
         <h2>

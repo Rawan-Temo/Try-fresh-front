@@ -23,13 +23,11 @@ const TableHeader = ({
   );
   const isAllSelected =
     selectedItems?.size === data?.length && data?.length !== 0;
-  const role = "admin";
   const header = useMemo(
     () =>
       column?.map(
         (th) =>
-          !th.hidden &&
-          (!th.allowedTo || th?.allowedTo?.includes(role)) && (
+          !th.hidden && (
             <th key={th.headerName}>
               {typeof th.headerName === "function"
                 ? th.headerName()
@@ -45,7 +43,7 @@ const TableHeader = ({
             </th>
           )
       ),
-    [column, updateSortStatus, role]
+    [column, updateSortStatus]
   );
 
   const selectAll = useCallback(() => {

@@ -84,8 +84,10 @@ export const AuthProvider = ({ children }) => {
   }, [token, logout]);
 
   const getUserDetails = useCallback(async () => {
-    const { data } = await axiosInstance.get("users/profile/me");
-    return setUser(data.data);
+    try {
+      const { data } = await axiosInstance.get("users/profile/me");
+      return setUser(data.data);
+    } catch (error) {}
   }, []);
 
   useEffect(() => {
