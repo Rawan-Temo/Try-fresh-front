@@ -10,8 +10,6 @@ const TableBody = ({
   setIsPopUpOpen,
   isPopUpOpen,
 }) => {
-  const role = "admin";
-
   const [isCustomPopUpOpen, setIsCustomPopUpOpen] = useState(false);
 
   const selectRowId = useCallback(
@@ -32,7 +30,6 @@ const TableBody = ({
         return column.getCell({
           row,
           setSelectedItems,
-          role,
           setIsPopUpOpen,
           isPopUpOpen,
           isCustomPopUpOpen,
@@ -43,7 +40,6 @@ const TableBody = ({
     },
     [
       setSelectedItems,
-      role,
       setIsPopUpOpen,
       isPopUpOpen,
       isCustomPopUpOpen,
@@ -67,8 +63,7 @@ const TableBody = ({
           )}
           {column?.map(
             (column) =>
-              !column.hidden &&
-              (!column.allowedTo || column.allowedTo?.includes(role)) && (
+              !column.hidden && (
                 <td key={column.name} className={column.className}>
                   {renderCell(column, row)}
                 </td>
@@ -76,16 +71,12 @@ const TableBody = ({
           )}
         </tr>
       )),
-    [data, column, renderCell, selectable, selectedItems, role, selectRowId]
+    [data, column, renderCell, selectable, selectedItems, selectRowId]
   );
 
   const visibleColumnsCount = useMemo(() => {
-    return (
-      column?.filter(
-        (col) => !col.hidden && (!col.allowedTo || col.allowedTo.includes(role))
-      ).length + (selectable ? 1 : 0)
-    );
-  }, [column, role, selectable]);
+    return column?.filter((col) => !col.hidden).length + (selectable ? 1 : 0);
+  }, [column, selectable]);
 
   return (
     <tbody className={loading || rows ? "relative" : ""}>
