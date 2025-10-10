@@ -22,11 +22,11 @@ const AppRouter = () => {
     },
     {
       path: "/dashboard",
-      element: (
-        <AuthProvider>
-          <ProtectedRout />
-        </AuthProvider> 
-      ),
+      // element: (
+      //   <AuthProvider>
+      //     <ProtectedRout />
+      //   </AuthProvider>
+      // ),
       children: [...dashboardRouter],
     },
   ]);

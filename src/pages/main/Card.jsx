@@ -12,7 +12,7 @@ const Card = () => {
           </div>
           <div className="item-content">
             <Link href="menu.html">
-              <h3>Chicken Fried Rice</h3>
+              <h3>  عصاير بلاك </h3>
             </Link>
             <h6>$100.99</h6>
           </div>

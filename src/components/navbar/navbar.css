@@ -8,6 +8,8 @@ nav {
   box-shadow: var(--box-shadow);
   padding: 40px 80px;
   justify-content: space-between;
+
+  direction: ltr;
 }
 nav .search-bar i {
   color: var(--font-color);
@@ -44,6 +46,7 @@ nav .logo {
   cursor: pointer;
   position: relative;
   justify-self: center;
+  direction: ltr;
 }
 
 nav .logo img {
@@ -60,6 +63,7 @@ nav .menu .sidebar {
   background-size: contain;
   background-position: right;
   display: flex;
+  direction: rtl;
 
   flex-direction: column;
   gap: 20px;
@@ -77,6 +81,7 @@ nav .menu .sidebar .info-div .line {
   display: flex;
   align-items: center;
   color: #b9b9b9;
+  gap: 15px;
 }
 nav .menu .sidebar .info-div .line:not(:last-child) {
   margin-bottom: 20px;
@@ -84,7 +89,6 @@ nav .menu .sidebar .info-div .line:not(:last-child) {
 nav .menu .sidebar .info-div .line i {
   font-size: 25px;
   color: var(--main-color);
-  margin-right: 10px;
 }
 nav .menu .sidebar .info-div .info {
   line-height: 1.7;

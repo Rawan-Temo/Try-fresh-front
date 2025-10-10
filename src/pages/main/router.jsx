@@ -19,7 +19,7 @@ const homeRouter = [
         ),
       },
       {
-        path: "categories",
+        path: "/category/:id",
         element: (
           <PageFallback>
             <Categories />

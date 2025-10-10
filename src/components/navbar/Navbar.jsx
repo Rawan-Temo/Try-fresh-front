@@ -47,19 +47,15 @@ const Navbar = () => {
                 />
               </div>
               <p>
-                This involves interactions between a business and its customers.
-                It's about meeting customers' needs and resolving their
-                problems. Effective customer service is crucial.
+                لوريم إيبسوم هو ببساطة نص شكلي (بمعنى أن الغاية هي الشكل وليس
+                المضمون) ويستخدم في صناعات المطابع ودور النشر. كان لوريم إيبسوم
               </p>
             </div>
-            <div className="mini-categories">
-              <MiniCategory />
-              <MiniCategory />
-              <MiniCategory />
-              <MiniCategory />
-            </div>
+            <div className="mini-categories"></div>
             <div className="information">
-              <h1>Contact Info</h1>
+              <h1>
+                معلومات التواصل معنا <i className="fas fa-info-circle"></i>
+              </h1>
               <div className="whatsApp info-div">
                 <div className="line">
                   <i className="fas fa-phone-volume fa-fw"></i>
