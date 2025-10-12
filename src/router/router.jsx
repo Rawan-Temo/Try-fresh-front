@@ -24,7 +24,6 @@ const AppRouter = () => {
       path: "/dashboard",
       element: (
         <AuthProvider>
-          
           <ProtectedRout />
         </AuthProvider>
       ),

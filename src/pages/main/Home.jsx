@@ -1,6 +1,3 @@
-import React from "react";
-import { Link, useNavigate } from "react-router";
-import Card from "./Card";
 import CategoryCard from "./CategoryCard";
 const Home = () => {
   return (
@@ -19,7 +16,7 @@ const Home = () => {
           title="عصاير بلاك بيري"
           rating={5}
           unit={4.0}
-          />
+        />
         <CategoryCard
           id={3}
           // image={blackberry}
