@@ -9,6 +9,7 @@ const TableBody = ({
   setSelectedItems,
   setIsPopUpOpen,
   isPopUpOpen,
+  returnRow,
 }) => {
   const [isCustomPopUpOpen, setIsCustomPopUpOpen] = useState(false);
 
@@ -34,6 +35,7 @@ const TableBody = ({
           isPopUpOpen,
           isCustomPopUpOpen,
           setIsCustomPopUpOpen,
+          returnRow,
         });
       }
       return row[column.name];
@@ -44,6 +46,7 @@ const TableBody = ({
       isPopUpOpen,
       isCustomPopUpOpen,
       setIsCustomPopUpOpen,
+      returnRow,
     ]
   );
 

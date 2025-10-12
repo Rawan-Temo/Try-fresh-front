@@ -67,6 +67,7 @@ nav .menu .sidebar {
 
   flex-direction: column;
   gap: 20px;
+  z-index: 100;
 }
 nav .menu .sidebar .information {
   width: 100%;

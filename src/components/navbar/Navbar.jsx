@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./navbar.css";
 import "./ul.css";
 import { Link, Outlet } from "react-router";
@@ -9,6 +9,19 @@ const Navbar = () => {
   const closeMenu = () => {
     setIsMenuClosed(!isMenuClosed);
   };
+  // close on click outside
+  const handleClickOutside = (event) => {
+    if (!event.target.closest(".menu")) {
+      setIsMenuClosed(true);
+    }
+  };
+  useEffect(() => {
+    window.addEventListener("click", handleClickOutside);
+    return () => {
+      window.removeEventListener("click", handleClickOutside);
+    };
+  });
+
   return (
     <>
       <nav className="flex header">

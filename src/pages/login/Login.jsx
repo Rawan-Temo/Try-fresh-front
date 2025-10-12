@@ -5,6 +5,7 @@ import { useNavigate } from "react-router";
 import { useMutation } from "@tanstack/react-query";
 import axiosInstance from "../../utils/axios";
 import { useAuth } from "../../context/AuthContext";
+import "./login.css";
 
 const Login = () => {
   const nav = useNavigate();
@@ -18,7 +19,7 @@ const Login = () => {
     },
     onSuccess: (data) => {
       login(data);
-      nav(-1);
+      nav("/dashboard");
     },
   });
   const formik = useFormik({
@@ -31,7 +32,7 @@ const Login = () => {
   });
 
   return (
-    <form onSubmit={formik.handleSubmit}>
+    <form className="login-form flex" onSubmit={formik.handleSubmit}>
       <Input
         title="username"
         placeholder="Enter your username"
@@ -49,6 +50,7 @@ const Login = () => {
         errorText={formik.touched.password && formik.errors.password}
         name="password"
       />
+      <button className="btn">Login</button>
     </form>
   );
 };

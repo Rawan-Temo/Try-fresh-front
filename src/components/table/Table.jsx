@@ -29,6 +29,7 @@ import TableToolBar from "./TableToolBar";
  * @property {string} [addDataRoute] رابط إضافة البيانات (اختياري)
  * @property {Array<React.ReactNode>} [addIcons] أيقونات إضافية على شريط الأدوات
  * @property {React.ReactNode} [children] عناصر إضافية يتم عرضها داخل الـ TableToolBar
+ * @property {() => void} returnRow
  */
 
 /**
@@ -55,6 +56,7 @@ const Table = ({
   children,
   setSearch,
   hidefilterIcon,
+  returnRow,
 }) => {
   const [columnsState, setColumnsState] = useState(colmuns || []);
 
@@ -127,6 +129,7 @@ const Table = ({
               setSelectedItems={setSelectedItems}
               setIsPopUpOpen={setIsPopUpOpen}
               isPopUpOpen={isPopUpOpen}
+              returnRow={returnRow}
             />
           </table>
         </div>

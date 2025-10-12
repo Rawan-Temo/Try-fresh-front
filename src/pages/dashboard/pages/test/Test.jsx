@@ -1,5 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useCallback, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { useDebounce } from "use-debounce";
 import PopUp from "../../../../components/popup/PopUp";
@@ -8,11 +8,15 @@ import APIClient from "./../../../../utils/ApiClient";
 
 import Table from "../../../../components/table/Table";
 import Filters from "./Filters";
+import { useFormik } from "formik";
+import * as yup from "yup";
+import FormContainer from "../../../../components/formContainer/FormContainer";
+import Input from "../../../../components/inputs/Input";
 
 const columns = [
   {
     name: "name",
-    headerName: "name",
+    headerName: "test",
     sort: true,
   },
   {
@@ -42,14 +46,9 @@ const columns = [
     sort: true,
   },
   {
-    name: "createdBy",
-    headerName: "createdBy",
-    getCell: ({ row }) => row.createdBy?.username,
-  },
-  {
     name: "option",
     headerName: "options",
-    getCell: ({ row, setSelectedItems, setIsPopUpOpen }) => (
+    getCell: ({ row, setSelectedItems, setIsPopUpOpen, returnRow }) => (
       <>
         <i
           onClick={() => {
@@ -59,15 +58,17 @@ const columns = [
           className="fa-solid fa-trash-can"
           title="delete"
         />
-        <Link to={`/update_category/${row._id}`} title="update">
-          <i className="fa-solid fa-pen-to-square" />
-        </Link>
+        <i
+          className="fa-solid fa-pen-to-square icon-edit"
+          title="update"
+          onClick={() => returnRow(row)}
+        />
       </>
     ),
   },
 ];
 
-const apiClient = new APIClient("categories");
+const apiClient = new APIClient("items");
 const TestTable = () => {
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState({});
@@ -93,12 +94,63 @@ const TestTable = () => {
     keepPreviousData: true,
   });
 
+  const queryClient = useQueryClient();
+
+  const [isUpdate, setIsUpdate] = useState(false);
+
+  const addNewUser = useMutation({
+    mutationKey: queryKey,
+    mutationFn: (data) => apiClient.addData({ data }),
+  });
+  const updateUser = useMutation({
+    mutationKey: queryKey,
+    mutationFn: (data) => apiClient.updateData({ id: isUpdate?.id, data }),
+  });
+
+  const formik = useFormik({
+    enableReinitialize: true,
+    initialValues: {
+      name: isUpdate.name || "",
+    },
+    validationSchema: yup.object({
+      name: yup.string().min(2, "Name must be at least 2 characters"),
+    }),
+    onSubmit: (values) => {
+      (isUpdate ? updateUser : addNewUser).mutate(values, {
+        onSuccess: () => {
+          formik.resetForm();
+          queryClient.invalidateQueries({ queryKey: ["items"] });
+          setIsUpdate(false);
+        },
+      });
+    },
+  });
+
+  const handleCancelForm = useCallback(() => {
+    setIsUpdate(false);
+    formik.resetForm();
+  }, [formik]);
   return (
-    <>
+    <div className="table-with-form-container">
+      <FormContainer
+        onSubmit={formik.handleSubmit}
+        buttonProps={{ isSending: addNewUser.isPending }}
+        header={"Add City"}
+        isUpdate={isUpdate}
+        oncancel={handleCancelForm}
+      >
+        <Input
+          placeholder={"Enter name"}
+          title={"Name"}
+          name="name"
+          value={formik.values.name}
+          onChange={formik.handleChange}
+          errorText={formik.touched.name && formik.errors.name}
+        />
+      </FormContainer>
       <Table
         colmuns={columns}
         loading={isLoading}
-        selectable
         currentPage={page}
         setPage={setPage}
         data={data?.data}
@@ -106,15 +158,16 @@ const TestTable = () => {
         setSort={setSort}
         selectedItems={selectedItems}
         setSelectedItems={setSelectedItems}
-        delelteEndPoint="categories"
-        queryKey={"categories"}
-        heading="categories"
-        addDataRoute="add_category"
-        setSearch={setSearch}  
+        deleteEndPoint="cities/bulk-delete/"
+        queryKey={"citiesQueryKey"}
+        heading={"cities"}
+        setSearch={setSearch}
+        returnRow={setIsUpdate}
+        selectable
       >
         <Filters filters={filters} setFilters={setFilters} />
       </Table>
-    </>
+    </div>
   );
 };
 

@@ -33,7 +33,7 @@ const ConfirmPopUp = ({
   return (
     <div className="overlay" role="dialog" {...props} onClick={onClose}>
       <div className="popup">
-        <h1>{heading || "Are you sure you want to do this?"}</h1>
+        <h1>{heading || "هل انت متأكد من القيام بذلك؟"}</h1>
         <div>
           {/* <Button {...confirmButtonProps} onClick={onConfirm} type="button">
             {confirmText || "Yes"}
