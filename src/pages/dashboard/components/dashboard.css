@@ -1,0 +1,35 @@
+.dashboard-container {
+  margin-top: 75px;
+  display: flex;
+  min-height: 200vh;
+  align-items: flex-start;
+}
+.dashboard-container > div {
+  flex: 1;
+  padding: 30px;
+}
+.dashboard-container .dashboard-sidebar {
+  width: 300px;
+  background-color: var(--body-color);
+  height: calc(100vh - 75px);
+  position: sticky;
+  top: 75px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.dashboard-container .dashboard-sidebar a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--section-color);
+  padding: 10px;
+  border-radius: 5px;
+  color: var(--font-color);
+}
+.dashboard-container .dashboard-sidebar a:hover,
+.dashboard-container .dashboard-sidebar a.active {
+  background-color: var(--main-color);
+  color: white;
+}

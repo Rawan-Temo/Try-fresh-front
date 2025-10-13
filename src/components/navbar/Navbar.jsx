@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import "./navbar.css";
 import "./ul.css";
 import { Link, Outlet } from "react-router";
-import MiniCategory from "./MiniCategory";
 const Navbar = () => {
   const [isMenuClosed, setIsMenuClosed] = useState(true);
 

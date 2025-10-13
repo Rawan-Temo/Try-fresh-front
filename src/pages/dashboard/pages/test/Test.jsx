@@ -1,6 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useCallback, useMemo, useState } from "react";
-import { Link } from "react-router";
 import { useDebounce } from "use-debounce";
 import PopUp from "../../../../components/popup/PopUp";
 import dateFormatter from "./../../../../utils/dateFormatter";
