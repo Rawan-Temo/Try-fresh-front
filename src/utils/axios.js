@@ -2,7 +2,7 @@ import axios from "axios";
 import AuthHelper from "./authHelper";
 
 const baseURL = `http://localhost:8000/api/`;
-
+export const imageUrl = `http://localhost:8000/`
 const authHelper = new AuthHelper();
 
 const axiosInstance = axios.create({

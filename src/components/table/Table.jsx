@@ -87,6 +87,7 @@ const Table = ({
       queryclient.invalidateQueries({
         queryKey: [queryKey],
       });
+      console.log("Deleted successfully");
     },
   });
 

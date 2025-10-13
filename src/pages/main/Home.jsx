@@ -1,109 +1,42 @@
+import { useQuery } from "@tanstack/react-query";
 import CategoryCard from "./CategoryCard";
+import { imageUrl } from "../../utils/axios";
+import APIClient from "../../utils/ApiClient";
+
+const apiClient = new APIClient("types");
+
 const Home = () => {
+  // Fetch categories (types)
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ["types"],
+    queryFn: () => apiClient.getAll({ limit: 100 }),
+    keepPreviousData: true,
+  });
+
+  if (isLoading) return <p className="loading-text">Loading...</p>;
+  if (isError) return <p className="error-text">Failed to load categories</p>;
+
+  const types = data?.data || [];
+
   return (
-    <>
-      <div className="container flex">
+    <div className="container flex">
+      {types.map((type) => (
         <CategoryCard
-          // image={blackberry}
-          id={2}
-          title="عصاير بلاك بيري"
+          key={type?._id}
+          id={type?._id}
+          image={
+            type?.image
+              ? type?.image.startsWith("http")
+                ? type?.image
+                : `${imageUrl}${type?.image}`
+              : null
+          }
+          title={type?.name}
           rating={5}
-          unit={4.0}
+          unit={type?.itemsCount}
         />
-        <CategoryCard
-          id={1}
-          // image={blackberry}
-          title="عصاير بلاك بيري"
-          rating={5}
-          unit={4.0}
-        />
-        <CategoryCard
-          id={3}
-          // image={blackberry}
-          title="عصاير بلاك بيري"
-          rating={5}
-          unit={4.0}
-        />
-        <CategoryCard
-          // image={blackberry}
-          title="عصاير بلاك بيري"
-          rating={5}
-          unit={4.0}
-        />
-        <CategoryCard
-          // image={blackberry}
-          title="عصاير بلاك بيري"
-          rating={5}
-          unit={4.0}
-        />
-        <CategoryCard
-          // image={blackberry}
-          title="عصاير بلاك بيري"
-          rating={5}
-          unit={4.0}
-        />
-        <CategoryCard
-          // image={blackberry}
-          title="عصاير بلاك بيري"
-          rating={5}
-          unit={4.0}
-        />
-        <CategoryCard
-          // image={blackberry}
-          title="عصاير بلاك بيري"
-          rating={5}
-          unit={4.0}
-        />
-        <CategoryCard
-          // image={blackberry}
-          title="عصاير بلاك بيري"
-          rating={5}
-          unit={4.0}
-        />
-        <CategoryCard
-          // image={blackberry}
-          title="عصاير بلاك بيري"
-          rating={5}
-          unit={4.0}
-        />
-        <CategoryCard
-          // image={blackberry}
-          title="عصاير بلاك بيري"
-          rating={5}
-          unit={4.0}
-        />
-        <CategoryCard
-          // image={blackberry}
-          title="عصاير بلاك بيري"
-          rating={5}
-          unit={4.0}
-        />
-        <CategoryCard
-          // image={blackberry}
-          title="عصاير بلاك بيري"
-          rating={5}
-          unit={4.0}
-        />
-        <CategoryCard
-          // image={blackberry}
-          title="عصاير بلاك بيري"
-          rating={5}
-          unit={4.0}
-        />
-        <CategoryCard
-          // image={blackberry}
-          title="عصاير بلاك بيري"
-          rating={5}
-          unit={4.0}
-        />
-        <CategoryCard
-          // image={blackberry}
-          title="عصاير بلاك بيري"
-          rating={5}
-          unit={4.0}
-        />
-      </div>
-    </>
+      ))}
+    </div>
   );
 };
 

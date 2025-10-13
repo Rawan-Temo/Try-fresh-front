@@ -11,8 +11,32 @@ import { useFormik } from "formik";
 import * as yup from "yup";
 import FormContainer from "../../../../components/formContainer/FormContainer";
 import Input from "../../../../components/inputs/Input";
-
+import { imageUrl } from "../../../../utils/axios";
+console.log(imageUrl);
 const columns = [
+  {
+    name: "image",
+    headerName: "image",
+    getCell: ({ row }) =>
+      row.image ? (
+        <img
+          src={
+            row.image.startsWith("http")
+              ? row.image
+              : `${imageUrl}/${row.image}`
+          }
+          alt={row.name}
+          style={{
+            width: 50,
+            height: 50,
+            objectFit: "cover",
+            borderRadius: "8px",
+          }}
+        />
+      ) : (
+        <span style={{ color: "#999" }}>No image</span>
+      ),
+  },
   {
     name: "name",
     headerName: "name",
@@ -185,7 +209,7 @@ const TypeTable = () => {
         selectedItems={selectedItems}
         setSelectedItems={setSelectedItems}
         delelteEndPoint="types"
-        queryKey={"typesQueryKey"}
+        queryKey={"types"}
         heading={"types"}
         setSearch={setSearch}
         returnRow={setIsUpdate}

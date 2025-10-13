@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import AppRouter from "./router/router";
 import "./App.css";
 import "./pages/main/main.css";
-
+import "./components/inputs/inputs.css";
 function App() {
   const queryClient = new QueryClient({
     defaultOptions: {

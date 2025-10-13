@@ -35,6 +35,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  box-shadow: 0 0 16px #dedede;
 }
 .select-input > div article.active {
   max-height: 200px;

@@ -4,23 +4,55 @@ import { useDebounce } from "use-debounce";
 import PopUp from "../../../../components/popup/PopUp";
 import dateFormatter from "./../../../../utils/dateFormatter";
 import APIClient from "./../../../../utils/ApiClient";
-
 import Table from "../../../../components/table/Table";
 import Filters from "./Filters";
 import { useFormik } from "formik";
 import * as yup from "yup";
 import FormContainer from "../../../../components/formContainer/FormContainer";
 import Input from "../../../../components/inputs/Input";
+import SelectInputApi from "../../../../components/inputs/SelectInputApi"; // ✅ For selecting type
+import { imageUrl } from "./../../../../utils/axios"; // ✅ To display image URLs
 
 const columns = [
   {
+    name: "image",
+    headerName: "Image",
+    getCell: ({ row }) =>
+      row.image ? (
+        <img
+          src={
+            row.image.startsWith("http") ? row.image : `${imageUrl}${row.image}`
+          }
+          alt={row.name}
+          style={{
+            width: "60px",
+            height: "60px",
+            objectFit: "cover",
+            borderRadius: "8px",
+          }}
+        />
+      ) : (
+        "—"
+      ),
+  },
+  {
     name: "name",
-    headerName: "name",
+    headerName: "Name",
     sort: true,
   },
   {
+    name: "price",
+    headerName: "Price",
+    sort: true,
+  },
+  {
+    name: "typeId",
+    headerName: "Type",
+    getCell: ({ row }) => row?.typeId?.name || "—",
+  },
+  {
     name: "createdAt",
-    headerName: "created at",
+    headerName: "Created At",
     getCell: ({ row, isCustomPopUpOpen, setIsCustomPopUpOpen }) => {
       return isCustomPopUpOpen ? (
         <PopUp
@@ -38,15 +70,8 @@ const columns = [
     sort: true,
   },
   {
-    name: "updatedAt",
-    headerName: "updatedAt",
-    getCell: ({ row }) => dateFormatter(row.updatedAt, "justYear"),
-    hidden: true,
-    sort: true,
-  },
-  {
     name: "option",
-    headerName: "options",
+    headerName: "Options",
     getCell: ({ row, setSelectedItems, setIsPopUpOpen, returnRow }) => (
       <>
         <i
@@ -68,17 +93,16 @@ const columns = [
 ];
 
 const apiClient = new APIClient("items");
+
 const ItemTable = () => {
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState({});
   const [selectedItems, setSelectedItems] = useState(new Set());
-
   const [filters, setFilters] = useState({
     from: "",
     to: "",
     createdBy: "",
   });
-
   const [search, setSearch] = useState("");
   const [debouncedSearch] = useDebounce(search, 1000);
 
@@ -94,28 +118,45 @@ const ItemTable = () => {
   });
 
   const queryClient = useQueryClient();
-
   const [isUpdate, setIsUpdate] = useState(false);
 
-  const addNewUser = useMutation({
+  const addNewItem = useMutation({
     mutationKey: queryKey,
-    mutationFn: (data) => apiClient.addData({ data }),
+    mutationFn: (data) => apiClient.addData({ data, isFormData: true }),
   });
-  const updateUser = useMutation({
+
+  const updateItem = useMutation({
     mutationKey: queryKey,
-    mutationFn: (data) => apiClient.updateData({ id: isUpdate?.id, data }),
+    mutationFn: (data) =>
+      apiClient.updateData({ id: isUpdate?._id, data, isFormData: true }),
   });
 
   const formik = useFormik({
     enableReinitialize: true,
     initialValues: {
       name: isUpdate.name || "",
+      price: isUpdate.price || "",
+      typeId: isUpdate.typeId || null,
+      image: null,
+      previewImage:
+        isUpdate?.image &&
+        (isUpdate.image.startsWith("http")
+          ? isUpdate.image
+          : `${imageUrl}${isUpdate.image}`),
     },
     validationSchema: yup.object({
-      name: yup.string().min(2, "Name must be at least 2 characters"),
+      name: yup.string().required("Name is required"),
+      price: yup.string().required("Price is required"),
+      typeId: yup.mixed().required("Type is required"),
     }),
     onSubmit: (values) => {
-      (isUpdate ? updateUser : addNewUser).mutate(values, {
+      const formData = new FormData();
+      formData.append("name", values.name);
+      formData.append("price", values.price);
+      formData.append("typeId", values.typeId?._id || values.typeId);
+      if (values.image instanceof File) formData.append("image", values.image);
+
+      (isUpdate ? updateItem : addNewItem).mutate(formData, {
         onSuccess: () => {
           formik.resetForm();
           queryClient.invalidateQueries({ queryKey: ["items"] });
@@ -125,19 +166,44 @@ const ItemTable = () => {
     },
   });
 
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      formik.setFieldValue("image", file);
+      formik.setFieldValue("previewImage", URL.createObjectURL(file));
+    }
+  };
+
   const handleCancelForm = useCallback(() => {
     setIsUpdate(false);
     formik.resetForm();
   }, [formik]);
+
   return (
     <div className="table-with-form-container">
       <FormContainer
         onSubmit={formik.handleSubmit}
-        buttonProps={{ isSending: addNewUser.isPending }}
+        buttonProps={{
+          isSending: addNewItem.isPending || updateItem.isPending,
+        }}
         header={"Add Items"}
         isUpdate={isUpdate}
         oncancel={handleCancelForm}
       >
+        {/* ✅ Type */}
+        <SelectInputApi
+          label="Type"
+          placeholder="Select a type..."
+          endPoint="types"
+          queryKey="types"
+          optionLabel={(opt) => opt.name}
+          value={formik.values.typeId?.name}
+          onChange={(opt) => formik.setFieldValue("typeId", opt)}
+          onIgnore={() => formik.setFieldValue("typeId", null)}
+          errorText={formik.touched.typeId && formik.errors.typeId}
+        />
+
+        {/* ✅ Name */}
         <Input
           placeholder={"Enter name"}
           title={"Name"}
@@ -146,7 +212,41 @@ const ItemTable = () => {
           onChange={formik.handleChange}
           errorText={formik.touched.name && formik.errors.name}
         />
+
+        {/* ✅ Price */}
+        <Input
+          placeholder={"Enter price"}
+          title={"Price"}
+          name="price"
+          value={formik.values.price}
+          onChange={formik.handleChange}
+          errorText={formik.touched.price && formik.errors.price}
+        />
+
+        {/* ✅ Image Upload */}
+        <div className="form-image-upload">
+          <label className="title">Image</label>
+          <input
+            type="file"
+            accept="image/*"
+            onChange={handleImageChange}
+            style={{ display: "block", marginBottom: "10px" }}
+          />
+          {formik.values.previewImage && (
+            <img
+              src={formik.values.previewImage}
+              alt="Preview"
+              style={{
+                width: "100px",
+                height: "100px",
+                objectFit: "cover",
+                borderRadius: "8px",
+              }}
+            />
+          )}
+        </div>
       </FormContainer>
+
       <Table
         colmuns={columns}
         loading={isLoading}
@@ -158,7 +258,7 @@ const ItemTable = () => {
         selectedItems={selectedItems}
         setSelectedItems={setSelectedItems}
         delelteEndPoint="items"
-        queryKey={"citiesQueryKey"}
+        queryKey={"items"}
         heading={"items"}
         setSearch={setSearch}
         returnRow={setIsUpdate}
