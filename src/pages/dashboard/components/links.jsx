@@ -1,12 +1,12 @@
 export const links = [
   {
-    title: "زربة على هيج تصميم",
-    to: "/try-fresh/dashboard/design",
-    icon: <i className="fa-solid fa-poo" />,
+    title: "الاصناف",
+    to: "/dashboard/types",
+    icon: <i className="fa-solid fa-tags" />,
   },
   {
-    title: "مرت حميد",
-    to: "/try-fresh/dashboard/design1",
-    icon: <i className="fa-solid fa-hand-middle-finger" />,
+    title: "المنتجات",
+    to: "/dashboard/items",
+    icon: <i className="fa-solid fa-burger" />,
   },
 ];

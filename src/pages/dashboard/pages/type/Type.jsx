@@ -15,14 +15,14 @@ import Input from "../../../../components/inputs/Input";
 const columns = [
   {
     name: "name",
-    headerName: "test",
+    headerName: "name",
     sort: true,
   },
   {
     name: "createdAt",
     headerName: "created at",
-    getCell: ({ row, isCustomPopUpOpen, setIsCustomPopUpOpen }) => {
-      return isCustomPopUpOpen ? (
+    getCell: ({ row, isCustomPopUpOpen, setIsCustomPopUpOpen }) =>
+      isCustomPopUpOpen ? (
         <PopUp
           isOpen={isCustomPopUpOpen}
           onClose={() => setIsCustomPopUpOpen(false)}
@@ -33,8 +33,7 @@ const columns = [
         <p onClick={() => setIsCustomPopUpOpen(true)}>
           {dateFormatter(row.createdAt, "justYear")}
         </p>
-      );
-    },
+      ),
     sort: true,
   },
   {
@@ -67,23 +66,18 @@ const columns = [
   },
 ];
 
-const apiClient = new APIClient("items");
-const TestTable = () => {
+const apiClient = new APIClient("types");
+
+const TypeTable = () => {
   const [page, setPage] = useState(1);
   const [sort, setSort] = useState({});
   const [selectedItems, setSelectedItems] = useState(new Set());
-
-  const [filters, setFilters] = useState({
-    from: "",
-    to: "",
-    createdBy: "",
-  });
-
+  const [filters, setFilters] = useState({ from: "", to: "", createdBy: "" });
   const [search, setSearch] = useState("");
   const [debouncedSearch] = useDebounce(search, 1000);
 
   const queryKey = useMemo(
-    () => ["categories", page, sort, filters, debouncedSearch],
+    () => ["types", page, sort, filters, debouncedSearch],
     [page, sort, filters, debouncedSearch]
   );
 
@@ -94,31 +88,43 @@ const TestTable = () => {
   });
 
   const queryClient = useQueryClient();
-
   const [isUpdate, setIsUpdate] = useState(false);
 
-  const addNewUser = useMutation({
+  const addType = useMutation({
     mutationKey: queryKey,
-    mutationFn: (data) => apiClient.addData({ data }),
+    mutationFn: (formData) =>
+      apiClient.addData({ data: formData, isFormData: true }),
   });
-  const updateUser = useMutation({
+
+  const updateType = useMutation({
     mutationKey: queryKey,
-    mutationFn: (data) => apiClient.updateData({ id: isUpdate?.id, data }),
+    mutationFn: (formData) =>
+      apiClient.updateData({
+        id: isUpdate?._id,
+        data: formData,
+        isFormData: true,
+      }),
   });
 
   const formik = useFormik({
     enableReinitialize: true,
     initialValues: {
       name: isUpdate.name || "",
+      image: null,
     },
     validationSchema: yup.object({
       name: yup.string().min(2, "Name must be at least 2 characters"),
     }),
     onSubmit: (values) => {
-      (isUpdate ? updateUser : addNewUser).mutate(values, {
+      const formData = new FormData();
+      formData.append("name", values.name);
+      if (values.image) formData.append("image", values.image);
+
+      console.log(isUpdate);
+      (isUpdate ? updateType : addType).mutate(formData, {
         onSuccess: () => {
           formik.resetForm();
-          queryClient.invalidateQueries({ queryKey: ["items"] });
+          queryClient.invalidateQueries({ queryKey: ["types"] });
           setIsUpdate(false);
         },
       });
@@ -129,24 +135,45 @@ const TestTable = () => {
     setIsUpdate(false);
     formik.resetForm();
   }, [formik]);
+
   return (
     <div className="table-with-form-container">
       <FormContainer
         onSubmit={formik.handleSubmit}
-        buttonProps={{ isSending: addNewUser.isPending }}
-        header={"Add City"}
+        buttonProps={{ isSending: addType.isPending || updateType.isPending }}
+        header={isUpdate ? "update type" : "add type"}
         isUpdate={isUpdate}
         oncancel={handleCancelForm}
       >
         <Input
-          placeholder={"Enter name"}
-          title={"Name"}
+          placeholder="Enter name"
+          title="Name"
           name="name"
           value={formik.values.name}
           onChange={formik.handleChange}
           errorText={formik.touched.name && formik.errors.name}
         />
+
+        <Input
+          title="Image"
+          name="image"
+          type="file"
+          accept="image/*"
+          onChange={(e) => {
+            const file = e.target.files[0];
+            formik.setFieldValue("image", file);
+          }}
+        />
+
+        {formik.values.image && (
+          <img
+            src={URL.createObjectURL(formik.values.image)}
+            alt="preview"
+            style={{ width: 100, marginTop: 8, borderRadius: 8 }}
+          />
+        )}
       </FormContainer>
+
       <Table
         colmuns={columns}
         loading={isLoading}
@@ -157,9 +184,9 @@ const TestTable = () => {
         setSort={setSort}
         selectedItems={selectedItems}
         setSelectedItems={setSelectedItems}
-        deleteEndPoint="cities/bulk-delete/"
-        queryKey={"citiesQueryKey"}
-        heading={"cities"}
+        delelteEndPoint="types"
+        queryKey={"typesQueryKey"}
+        heading={"types"}
         setSearch={setSearch}
         returnRow={setIsUpdate}
         selectable
@@ -170,4 +197,4 @@ const TestTable = () => {
   );
 };
 
-export default TestTable;
+export default TypeTable;

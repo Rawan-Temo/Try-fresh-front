@@ -67,6 +67,7 @@ const Table = ({
     setIsPopUpOpen(false);
   }, [setSelectedItems]);
 
+  console.log(delelteEndPoint);
   const apiClient = useMemo(
     () => new APIClient(delelteEndPoint),
     [delelteEndPoint]

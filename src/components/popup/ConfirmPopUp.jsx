@@ -1,6 +1,7 @@
 import { memo } from "react";
 // import Button from "../buttons/Button";
 import "./popups.css";
+import Button from "../buttons/Button";
 
 /**
  * @typedef {Object} divProps
@@ -35,17 +36,17 @@ const ConfirmPopUp = ({
       <div className="popup">
         <h1>{heading || "هل انت متأكد من القيام بذلك؟"}</h1>
         <div>
-          {/* <Button {...confirmButtonProps} onClick={onConfirm} type="button">
-            {confirmText || "Yes"}
-          </Button> */}
-          {/* <Button
+          <Button {...confirmButtonProps} onClick={onConfirm} type="button">
+            {confirmText || "نعم"}
+          </Button>
+          <Button
             {...closeButtonProps}
             onClick={onClose}
             btnType="delete"
             type="button"
           >
-            {cancelText || "No"}
-          </Button> */}
+            {cancelText || "لا"}
+          </Button>
         </div>
       </div>
     </div>

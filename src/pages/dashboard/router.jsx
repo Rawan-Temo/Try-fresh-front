@@ -1,7 +1,9 @@
-import { testRouter } from "./pages/test/router";
+import { itemRouter } from "./pages/items/router";
+import { typeRouter } from "./pages/type/router";
 
 export const dashboardRouter = [
   //...routs
   // split your routs here
-  ...testRouter,
+  ...itemRouter,
+  ...typeRouter,
 ];

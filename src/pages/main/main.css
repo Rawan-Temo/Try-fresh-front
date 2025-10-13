@@ -81,3 +81,39 @@
     transform: rotate(360deg);
   }
 }
+@media (max-width: 640px) {
+  .container {
+    padding: 20px 10px;
+    justify-content: center;
+  }
+  .container .card-background {
+    min-width: 200px;
+  }
+  .container .card-background .item-thumb img {
+    width: 130px;
+    height: 130px;
+  }
+  .category-card {
+    min-width: 200px;
+    flex: 1;
+  }
+  nav {
+    padding: 20px 10px;
+  }
+  nav .logo .logo-text {
+    height: 30px;
+    width: 120px;
+    transform: translatex(-10px);
+  }
+  nav .logo img {
+    height: 40px;
+  }
+  nav .menu .sidebar {
+    top: 75px;
+    font-size: 13px;
+    height: calc(100svh - 75px);
+  }
+  .container .card {
+    flex: 1;
+  }
+}
