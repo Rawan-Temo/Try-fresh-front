@@ -135,6 +135,11 @@ const TypeTable = () => {
     initialValues: {
       name: isUpdate.name || "",
       image: null,
+      previewImage:
+        isUpdate?.image &&
+        (isUpdate.image.startsWith("http")
+          ? isUpdate.image
+          : `${imageUrl}${isUpdate.image}`),
     },
     validationSchema: yup.object({
       name: yup.string().min(2, "Name must be at least 2 characters"),
@@ -186,14 +191,21 @@ const TypeTable = () => {
           onChange={(e) => {
             const file = e.target.files[0];
             formik.setFieldValue("image", file);
+            formik.setFieldValue("previewImage", URL.createObjectURL(file));
           }}
         />
+        {console.log(formik.values.previewImage)}
 
-        {formik.values.image && (
+        {formik.values.previewImage && (
           <img
-            src={URL.createObjectURL(formik.values.image)}
-            alt="preview"
-            style={{ width: 100, marginTop: 8, borderRadius: 8 }}
+            src={formik.values.previewImage}
+            alt="Preview"
+            style={{
+              width: "100px",
+              height: "100px",
+              objectFit: "cover",
+              borderRadius: "8px",
+            }}
           />
         )}
       </FormContainer>
