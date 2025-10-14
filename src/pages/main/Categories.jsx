@@ -31,7 +31,7 @@ const Categories = () => {
           key={item._id}
           id={item._id}
           title={item.name}
-          unit={parseFloat(item.price)} // assuming price is a string in DB
+          unit={item.price} // assuming price is a string in DB
           image={item.image ? `${imageUrl}${item.image}` : null}
           rating={5} // keep rating as static if you don't have it in DB
         />
