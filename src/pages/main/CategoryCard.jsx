@@ -5,7 +5,6 @@ import "./CategoryCard.css";
 const CategoryCard = ({ id, image, title, rating, unit }) => {
   const navigate = useNavigate();
 
-  console.log(unit);
   return (
     <div onClick={() => navigate(`/category/${id}`)} className="category-card">
       <div className="card-top">

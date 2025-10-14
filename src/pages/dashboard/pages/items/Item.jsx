@@ -186,7 +186,7 @@ const ItemTable = () => {
         buttonProps={{
           isSending: addNewItem.isPending || updateItem.isPending,
         }}
-        header={"Add Items"}
+        header={isUpdate ? "تحديث منتج" : "اضافة منتج جديد"}
         isUpdate={isUpdate}
         oncancel={handleCancelForm}
       >
@@ -259,7 +259,7 @@ const ItemTable = () => {
         setSelectedItems={setSelectedItems}
         delelteEndPoint="items"
         queryKey={"items"}
-        heading={"items"}
+        heading={"المنتجات"}
         setSearch={setSearch}
         returnRow={setIsUpdate}
         selectable
