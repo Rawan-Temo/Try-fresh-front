@@ -36,6 +36,9 @@ img {
   flex-wrap: wrap;
   align-items: flex-start;
 }
+.justify-start {
+  justify-content: flex-start !important;
+}
 
 .table-with-form-container > .table-container {
   flex: 1;

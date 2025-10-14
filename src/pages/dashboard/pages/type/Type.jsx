@@ -165,7 +165,7 @@ const TypeTable = () => {
       <FormContainer
         onSubmit={formik.handleSubmit}
         buttonProps={{ isSending: addType.isPending || updateType.isPending }}
-        header={isUpdate ? "update type" : "add type"}
+        header={isUpdate ? "تحديث صنف" : "اضافة صنف جديد"}
         isUpdate={isUpdate}
         oncancel={handleCancelForm}
       >
@@ -210,7 +210,7 @@ const TypeTable = () => {
         setSelectedItems={setSelectedItems}
         delelteEndPoint="types"
         queryKey={"types"}
-        heading={"types"}
+        heading={"الاصناف"}
         setSearch={setSearch}
         returnRow={setIsUpdate}
         selectable
