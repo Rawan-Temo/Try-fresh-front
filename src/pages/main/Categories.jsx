@@ -22,7 +22,7 @@ const Categories = () => {
   const items = data?.data || [];
 
   return (
-    <div className="container flex">
+    <div className="container flex justify-start">
       {!isLoading && items.length === 0 && (
         <p>No items found in this category.</p>
       )}
