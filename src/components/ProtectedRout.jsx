@@ -13,7 +13,7 @@ const ProtectedRout = () => {
         <div className="dashboard-container">
           <DashBoardNav />
           <DashboardSideBar />
-          <div>
+          <div style={{ width: "100%" }}>
             <Outlet />
           </div>
         </div>

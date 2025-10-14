@@ -319,3 +319,353 @@ tr:not(:last-of-type) td {
     left: 100%;
   }
 }
+
+@media (max-width: 1050px) {
+  .show-rows > article {
+    left: 0px;
+  }
+  body.arabic .show-rows > article {
+    right: -120px;
+  }
+  .show-rows > article div label {
+    font-size: 16px;
+  }
+  .show-rows > article h4 {
+    font-size: 15px;
+  }
+  div.table thead th {
+    padding: 8px;
+    font-size: 17px;
+  }
+  tbody td {
+    padding: 8px;
+    font-size: 16px;
+  }
+  table .checkbox {
+    width: 13px;
+    height: 13px;
+  }
+  table .photo {
+    width: 32px;
+    height: 32px;
+  }
+  .pagination h3 {
+    width: 30px;
+    height: 30px;
+  }
+  form.table-search .btn {
+    gap: 5px;
+  }
+  form.table-search .btn,
+  .table-search label.search-container {
+    height: 40px;
+  }
+  .overlay .filters {
+    gap: 10px;
+  }
+  .overlay .date-fltr {
+    gap: 10px;
+  }
+  div.table tbody td div.options .visit i,
+  div.table tbody td div.options div.delete i,
+  div.table tbody td div.options .update i {
+    font-size: 14px;
+  }
+  .table-pagination h2 {
+    font-size: 17px;
+  }
+  .pagination .pagination-arrows,
+  .table-pagination h2 {
+    padding: 8px;
+  }
+  .table-pagination h2 select,
+  .table-pagination h2 span {
+    font-size: 90%;
+  }
+  .table-search {
+    gap: 5px;
+  }
+  .table-search .table-form-icons {
+    padding: 4px;
+    font-size: 15px;
+    height: 40px;
+  }
+
+  .table-search .table-form-icons i {
+    font-size: 13px;
+  }
+}
+@media (max-width: 850px) {
+  .show-rows > article div label {
+    font-size: 15px;
+  }
+  .table-with-form-container > form {
+    flex: 1 100% !important;
+  }
+  .table-with-form-container h2 {
+    font-size: 14px !important;
+  }
+  .show-rows > article div input[type="checkbox"] {
+    height: 12px;
+  }
+  .show-rows > article h4 {
+    font-size: 14px;
+  }
+  div.table thead th {
+    font-size: 15px;
+  }
+  tbody td {
+    font-size: 14px;
+    max-width: 190px;
+    padding: 7px;
+  }
+  table .photo {
+    width: 30px;
+    height: 30px;
+  }
+  table i.photo {
+    font-size: 11px;
+  }
+  .pagination h3 {
+    width: 26px;
+    height: 26px;
+    font-size: 16px;
+  }
+  form.table-search .btn i,
+  input.fltr-search {
+    font-size: 13px;
+  }
+  .overlay .date-fltr span,
+  .overlay .date-fltr > i {
+    font-size: 14px;
+  }
+  .react-datepicker__input-container .react-datepicker__calendar-icon {
+    font-size: 13px;
+  }
+  .overlay .date-fltr .react-datepicker-wrapper input {
+    padding: 5px 8px 5px 25px;
+  }
+  body.arabic .overlay .date-fltr .react-datepicker-wrapper input {
+    padding: 5px 25px 5px 7px;
+  }
+  .overlay div.filters-setting > span {
+    font-size: 17px;
+  }
+  .overlay .filters .select article h2,
+  .overlay .filters .select div,
+  .overlay .filters .select article p {
+    font-size: 14px;
+  }
+  .overlay .filters .select div.active + article {
+    max-height: 180px;
+  }
+  .overlay > .table-fltr {
+    width: 90%;
+  }
+  table .table-loading {
+    font-size: 20px;
+  }
+  .delete-all {
+    font-size: 15px;
+  }
+  .delete-all i {
+    font-size: 13px;
+  }
+
+  table th select {
+    font-size: 13px;
+  }
+  div.table thead th .sort {
+    font-size: 9px;
+  }
+  .table-pagination h2 {
+    font-size: 15px;
+  }
+  .pagination .pagination-arrows,
+  .table-pagination h2 {
+    padding: 7px;
+  }
+  div.table tbody td div.options .visit i,
+  div.table tbody td div.options div.delete i,
+  div.table tbody td div.options .update i {
+    font-size: 13px;
+  }
+  .pagination .pagination-arrows {
+    font-size: 12px;
+  }
+  .pagination {
+    gap: 5px;
+  }
+  .table-search .table-form-icons {
+    font-size: 14px;
+  }
+}
+@media (max-width: 650px) {
+  div.table thead th {
+    font-size: 13px;
+  }
+  tbody td {
+    font-size: 12px;
+    max-width: 160px;
+    padding: 7px;
+  }
+  table .photo {
+    width: 28px;
+    height: 28px;
+  }
+  table i.photo {
+    font-size: 10px;
+  }
+
+  .pagination h3 {
+    width: 25px;
+    height: 25px;
+    font-size: 15px;
+  }
+  form.table-search .btn,
+  .table-search label.search-container {
+    height: 35px;
+  }
+  form.table-search .btn span {
+    display: none;
+  }
+  .table-search .filter {
+    font-size: 15px;
+  }
+  .delete-all {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .delete-all i {
+    font-size: 11px;
+  }
+
+  table th select {
+    font-size: 11px;
+  }
+  .pagination .pagination-arrows,
+  .table-pagination h2 {
+    padding: 5px;
+  }
+  .pagination .pagination-arrows {
+    font-size: 11px;
+  }
+  .table-pagination h2 {
+    font-size: 14px;
+  }
+  .table-search .table-form-icons {
+    height: 33px;
+    width: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    & span {
+      display: none;
+    }
+  }
+  .show-rows > article div {
+    gap: 5px;
+  }
+  .show-rows > article {
+    width: 180px;
+    padding: 8px;
+    max-height: 200px;
+  }
+  body.arabic .show-rows > article {
+    right: -145px;
+  }
+  .show-rows > article input.search {
+    font-size: 12px;
+  }
+  .show-rows > article div label {
+    font-size: 13px;
+  }
+  .show-rows > article h4 {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 550px) {
+  .overlay > .table-fltr {
+    padding: 30px 20px;
+    width: 100%;
+  }
+  .dashboard-container > div {
+    padding: 10px;
+  }
+  .overlay .date-fltr .react-datepicker-wrapper input {
+    padding: 4px 7px 4px 21px;
+  }
+  body.arabic .overlay .date-fltr .react-datepicker-wrapper input {
+    padding: 4px 21px 4px 7px;
+  }
+  .react-datepicker__input-container .react-datepicker__calendar-icon {
+    font-size: 12px;
+  }
+  .overlay .date-fltr span,
+  .overlay .date-fltr > i {
+    font-size: 13px;
+  }
+  .overlay .date-fltr {
+    gap: 5px;
+  }
+  .icons-container input {
+    width: 60px !important;
+  }
+  .icon-button > *:not(.icon-button-hover) {
+    width: 14px !important;
+    height: 14px !important;
+  }
+
+  .overlay .filters .select article h2,
+  .overlay .filters .select div,
+  .overlay .filters .select article p {
+    font-size: 13px;
+  }
+  .overlay div.filters-setting > span {
+    font-size: 16px;
+  }
+  .overlay .filters .select div.active + article {
+    max-height: 140px;
+  }
+  form.table-search .btn i,
+  input.fltr-search {
+    font-size: 12px;
+  }
+  .overlay .filters {
+    grid-template-columns: 1fr;
+  }
+  table .table-loading {
+    font-size: 17px;
+  }
+  .delete-all {
+    font-size: 12px;
+  }
+  .delete-all i {
+    font-size: 10px;
+  }
+  .table-pagination h2 {
+    font-size: 12px;
+  }
+  .table-search label.search-container,
+  .table-search label.search-container > input {
+    font-size: 12px;
+  }
+  div.table tbody td div.options .visit i,
+  div.table tbody td div.options div.delete i,
+  div.table tbody td div.options .update i {
+    font-size: 12px;
+  }
+  div.table thead th .sort {
+    font-size: 8px;
+  }
+  .table-search .table-form-icons {
+    height: 29px;
+    width: 25px;
+    justify-content: center;
+  }
+  form.table-search .btn,
+  .table-search label.search-container {
+    height: 32px;
+  }
+}

@@ -113,36 +113,36 @@ const ItemTable = () => {
 
   const { data, isLoading } = useQuery({
     queryKey,
-    queryFn: () => apiClient.getAll({ page, sort, filters, limit: 10, search }),
+    queryFn: () =>
+      apiClient.getAll({ page, sort, filters, limit: 100, search }),
     keepPreviousData: true,
   });
 
   const queryClient = useQueryClient();
-  const [isUpdate, setIsUpdate] = useState(false);
+  const [isUpdate, setIsUpdate] = useState(null);
 
   const addNewItem = useMutation({
     mutationKey: queryKey,
-    mutationFn: (data) => apiClient.addData({ data, isFormData: true }),
+    mutationFn: (data) => apiClient.addData({ data }),
   });
 
   const updateItem = useMutation({
     mutationKey: queryKey,
-    mutationFn: (data) =>
-      apiClient.updateData({ id: isUpdate?._id, data, isFormData: true }),
+    mutationFn: (data) => apiClient.updateData({ id: isUpdate?._id, data }),
   });
 
   const formik = useFormik({
     enableReinitialize: true,
     initialValues: {
-      name: isUpdate.name || "",
-      price: isUpdate.price || "",
-      typeId: isUpdate.typeId || null,
+      name: isUpdate?.name || "",
+      price: isUpdate?.price || "",
+      typeId: isUpdate?.typeId || null,
       image: null,
       previewImage:
         isUpdate?.image &&
-        (isUpdate.image.startsWith("http")
-          ? isUpdate.image
-          : `${imageUrl}${isUpdate.image}`),
+        (isUpdate?.image.startsWith("http")
+          ? isUpdate?.image
+          : `${imageUrl}${isUpdate?.image}`),
     },
     validationSchema: yup.object({
       name: yup.string().required("Name is required"),
@@ -150,13 +150,7 @@ const ItemTable = () => {
       typeId: yup.mixed().required("Type is required"),
     }),
     onSubmit: (values) => {
-      const formData = new FormData();
-      formData.append("name", values.name);
-      formData.append("price", values.price);
-      formData.append("typeId", values.typeId?._id || values.typeId);
-      if (values.image instanceof File) formData.append("image", values.image);
-
-      (isUpdate ? updateItem : addNewItem).mutate(formData, {
+      (isUpdate ? updateItem : addNewItem).mutate(values, {
         onSuccess: () => {
           formik.resetForm();
           queryClient.invalidateQueries({ queryKey: ["items"] });
@@ -165,14 +159,6 @@ const ItemTable = () => {
       });
     },
   });
-
-  const handleImageChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      formik.setFieldValue("image", file);
-      formik.setFieldValue("previewImage", URL.createObjectURL(file));
-    }
-  };
 
   const handleCancelForm = useCallback(() => {
     setIsUpdate(false);
@@ -224,27 +210,6 @@ const ItemTable = () => {
         />
 
         {/* ✅ Image Upload */}
-        <div className="form-image-upload">
-          <label className="title">Image</label>
-          <input
-            type="file"
-            accept="image/*"
-            onChange={handleImageChange}
-            style={{ display: "block", marginBottom: "10px" }}
-          />
-          {formik.values.previewImage && (
-            <img
-              src={formik.values.previewImage}
-              alt="Preview"
-              style={{
-                width: "100px",
-                height: "100px",
-                objectFit: "cover",
-                borderRadius: "8px",
-              }}
-            />
-          )}
-        </div>
       </FormContainer>
 
       <Table

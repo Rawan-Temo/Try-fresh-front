@@ -67,7 +67,6 @@ const Table = ({
     setIsPopUpOpen(false);
   }, [setSelectedItems]);
 
-  console.log(delelteEndPoint);
   const apiClient = useMemo(
     () => new APIClient(delelteEndPoint),
     [delelteEndPoint]
@@ -87,7 +86,6 @@ const Table = ({
       queryclient.invalidateQueries({
         queryKey: [queryKey],
       });
-      console.log("Deleted successfully");
     },
   });
 

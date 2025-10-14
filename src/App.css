@@ -42,6 +42,7 @@ img {
 
 .table-with-form-container > .table-container {
   flex: 1;
+  max-width: 100%;
 }
 .relative {
   position: relative;

@@ -30,7 +30,6 @@ class APIClient {
     const { data } = await axiosInstance.get(this.endPoint, {
       params: paramFilters,
     });
-    console.log(data);
 
     return { data: data.data, totalCount: data.totalCount };
   };
@@ -39,14 +38,12 @@ class APIClient {
     return data.data;
   };
   deleteAll = async ({ ids }) => {
-    console.log(ids);
     await axiosInstance.patch(`${this.endPoint}/deActivate-many`, {
       data: { ids },
     });
   };
   addData = async ({ data }) => {
     const res = await axiosInstance.post(this.endPoint, data);
-    console.log(res);
     return res.data;
   };
   updateData = async ({ data, id }) => {

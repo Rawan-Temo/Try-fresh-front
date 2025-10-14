@@ -12,7 +12,6 @@ import * as yup from "yup";
 import FormContainer from "../../../../components/formContainer/FormContainer";
 import Input from "../../../../components/inputs/Input";
 import { imageUrl } from "../../../../utils/axios";
-console.log(imageUrl);
 const columns = [
   {
     name: "image",
@@ -149,7 +148,6 @@ const TypeTable = () => {
       formData.append("name", values.name);
       if (values.image) formData.append("image", values.image);
 
-      console.log(isUpdate);
       (isUpdate ? updateType : addType).mutate(formData, {
         onSuccess: () => {
           formik.resetForm();
@@ -182,32 +180,6 @@ const TypeTable = () => {
           onChange={formik.handleChange}
           errorText={formik.touched.name && formik.errors.name}
         />
-
-        <Input
-          title="Image"
-          name="image"
-          type="file"
-          accept="image/*"
-          onChange={(e) => {
-            const file = e.target.files[0];
-            formik.setFieldValue("image", file);
-            formik.setFieldValue("previewImage", URL.createObjectURL(file));
-          }}
-        />
-        {console.log(formik.values.previewImage)}
-
-        {formik.values.previewImage && (
-          <img
-            src={formik.values.previewImage}
-            alt="Preview"
-            style={{
-              width: "100px",
-              height: "100px",
-              objectFit: "cover",
-              borderRadius: "8px",
-            }}
-          />
-        )}
       </FormContainer>
 
       <Table

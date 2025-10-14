@@ -55,13 +55,17 @@ const SideMenu = ({ isMenuClosed }) => {
             <div className="social-menu">
               <ul className="">
                 <li>
-                  <a href="https://github.com/sanketbodke" target="blank">
+                  <a
+                    href="https://wa.me/963990263941"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <i className="fab fa-whatsapp"></i>
                   </a>
                 </li>
                 <li>
                   <a
-                    href="https://www.instagram.com/imsanketbodke/"
+                    href="https://www.instagram.com/tryfreshh/#"
                     target="blank"
                   >
                     <i className="fab fa-instagram"></i>
@@ -69,7 +73,7 @@ const SideMenu = ({ isMenuClosed }) => {
                 </li>
                 <li>
                   <a
-                    href="https://www.linkedin.com/in/sanket-bodake-995b5b205/"
+                    href="https://www.facebook.com/share/1R3CxKeq6d/?mibextid=wwXIfr"
                     target="blank"
                   >
                     <i className="fab fa-facebook-f"></i>
@@ -80,7 +84,10 @@ const SideMenu = ({ isMenuClosed }) => {
           </div>
         </div>
         <div className="rights">
-          <p>designed by @Core_SoftWares</p>
+          <p>
+            developed by{" "}
+            <a href="https://www.instagram.com/rawan_temo1/#">@rawan_temo1</a>
+          </p>
         </div>
       </div>
     </>

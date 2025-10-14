@@ -97,18 +97,18 @@
     min-width: 200px;
     flex: 1;
   }
-  nav {
+  .header {
     padding: 20px 10px;
   }
-  nav .logo .logo-text {
+  .header .logo .logo-text {
     height: 30px;
     width: 120px;
     transform: translatex(-10px);
   }
-  nav .logo img {
+  .header .logo img {
     height: 40px;
   }
-  nav .menu .sidebar {
+  .header .menu .sidebar {
     top: 75px;
     font-size: 13px;
     height: calc(100svh - 75px);

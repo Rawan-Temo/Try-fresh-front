@@ -24,7 +24,7 @@ const DashBoardNav = () => {
 
   return (
     <>
-      <nav className="flex header">
+      <nav className="flex header header-nav">
         <div className="logo" onClick={() => (window.location.href = "/")}>
           <img
             src={require("./Screenshot_2025-10-02_122721-removebg-preview.png")}
