@@ -7,11 +7,12 @@ const Card = ({ id, title, unit, image }) => {
             src={image || require("./item.png")}
             alt={title}
             style={{ objectFit: "cover" }}
+            loading="eager"
           />
         </div>
         <div className="item-content">
           <h3>{title}</h3>
-          <h6>{unit.toFixed(2)}</h6>
+          <h6>{unit}</h6>
         </div>
       </div>
     </div>

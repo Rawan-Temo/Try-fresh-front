@@ -18,6 +18,7 @@ const CategoryCard = ({ id, image, title, rating, unit }) => {
           }
           alt={title}
           className="card-img"
+          loading="eager"
         />
         <div className="card-rating">⭐ {rating}/5</div>
       </div>
